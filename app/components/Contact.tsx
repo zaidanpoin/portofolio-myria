@@ -30,7 +30,7 @@ export default function Contact() {
       aria-labelledby="contact-heading"
     >
       <div className="section-container">
-        <div className="text-center mb-14 reveal">
+        <div className="text-center mb-10 sm:mb-14 reveal">
           <span className="section-label">Contact</span>
           <h2 id="contact-heading" className="heading-section mt-2">
             Get in Touch
@@ -40,7 +40,7 @@ export default function Contact() {
           </p>
         </div>
 
-        <div className="flex flex-col md:flex-row gap-12 max-w-4xl mx-auto">
+        <div className="flex flex-col md:flex-row gap-8 md:gap-12 max-w-4xl mx-auto">
           {/* Direct Contact */}
           <div className="flex-1 reveal reveal-delay-1 space-y-8">
             <div>

@@ -9,8 +9,8 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-[#eceae4] bg-[#f7f4ed]">
-      <div className="section-container py-10 md:py-12">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+      <div className="section-container py-8 sm:py-10 md:py-12">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-5 sm:gap-6">
           
           {/* Logo & Copyright */}
           <div className="flex flex-col items-center md:items-start gap-2">
@@ -23,16 +23,16 @@ export default function Footer() {
               </span>
               <span className="text-sm font-medium">Myria Masayu</span>
             </Link>
-            <p className="text-caption text-xs mt-1">
+            <p className="text-caption text-xs mt-1 text-center md:text-left">
               &copy; {new Date().getFullYear()} Myria Masayu Setyaningtyas.<br className="md:hidden" /> All rights reserved.
             </p>
           </div>
 
           {/* Social Links */}
-          <div className="flex gap-4">
+          <div className="flex gap-3 sm:gap-4">
             <a
               href="mailto:myria.masayu@gmail.com"
-              className="w-10 h-10 rounded-full border border-[#eceae4] bg-white flex items-center justify-center text-[#1c1c1c] hover:border-[rgba(28,28,28,0.4)] hover:shadow-sm transition-all"
+              className="w-11 h-11 sm:w-10 sm:h-10 rounded-full border border-[#eceae4] bg-white flex items-center justify-center text-[#1c1c1c] hover:border-[rgba(28,28,28,0.4)] hover:shadow-sm transition-all"
               aria-label="Email"
             >
               <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
@@ -43,7 +43,7 @@ export default function Footer() {
               href="https://www.instagram.com/myria.masayu"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-10 h-10 rounded-full border border-[#eceae4] bg-white flex items-center justify-center text-[#1c1c1c] hover:border-[rgba(28,28,28,0.4)] hover:shadow-sm transition-all"
+              className="w-11 h-11 sm:w-10 sm:h-10 rounded-full border border-[#eceae4] bg-white flex items-center justify-center text-[#1c1c1c] hover:border-[rgba(28,28,28,0.4)] hover:shadow-sm transition-all"
               aria-label="Instagram"
             >
               <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
@@ -52,10 +52,10 @@ export default function Footer() {
             </a>
           </div>
 
-          {/* Back to top */}
+          {/* Back to top — larger tap target */}
           <button
             onClick={scrollToTop}
-            className="text-xs font-medium text-[#5f5f5d] hover:text-[#1c1c1c] flex items-center gap-1.5 transition-colors"
+            className="text-xs font-medium text-[#5f5f5d] hover:text-[#1c1c1c] flex items-center gap-1.5 transition-colors py-2 px-3 -my-2 -mx-3 rounded-lg hover:bg-[rgba(28,28,28,0.04)]"
           >
             Back to Top
             <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor">

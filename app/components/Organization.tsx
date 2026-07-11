@@ -38,7 +38,7 @@ export default function Organization() {
     >
       <div className="section-container">
         {/* Header */}
-        <div className="text-center mb-12 reveal">
+        <div className="text-center mb-8 sm:mb-12 reveal">
           <span className="section-label">Organization</span>
           <h2 id="org-heading" className="heading-section mt-2">
             Organization &amp; Projects
@@ -51,7 +51,7 @@ export default function Organization() {
         <div className="max-w-3xl mx-auto">
           <div className="reveal card card-hover">
             {/* Org header */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-6">
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 rounded-xl bg-[rgba(220,168,168,0.15)] border border-[#eceae4] flex items-center justify-center text-2xl">
                   🇮🇩

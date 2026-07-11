@@ -20,16 +20,16 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="hero-gradient min-h-screen flex items-center pt-16"
+      className="hero-gradient min-h-[100svh] flex items-center pt-16"
       aria-label="Hero section - Myria Masayu Setyaningtyas"
     >
-      <div className="section-container w-full py-20 md:py-28">
+      <div className="section-container w-full py-12 sm:py-16 md:py-28">
         <div
           ref={containerRef}
-          className="flex flex-col-reverse md:flex-row items-center gap-12 md:gap-16 opacity-0 transition-opacity duration-700"
+          className="flex flex-col-reverse md:flex-row items-center gap-8 sm:gap-10 md:gap-16 opacity-0 transition-opacity duration-700"
         >
           {/* Text Content */}
-          <div className="flex-1 text-center md:text-left">
+          <div className="flex-1 text-center md:text-left min-w-0">
             {/* Badge */}
             <div className="flex justify-center md:justify-start mb-5">
               <span className="accent-badge">
@@ -49,12 +49,12 @@ export default function Hero() {
             <p className="text-body-lg mb-2 max-w-lg mx-auto md:mx-0">
               Administrative &amp; HR Specialist
             </p>
-            <p className="text-body mb-8 max-w-lg mx-auto md:mx-0">
+            <p className="text-body mb-6 sm:mb-8 max-w-lg mx-auto md:mx-0">
               Data &amp; Document Management
             </p>
 
-            {/* Stats */}
-            <div className="flex flex-wrap gap-6 justify-center md:justify-start mb-10">
+            {/* Stats — 2x2 grid on mobile, row on larger */}
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-4 sm:gap-6 justify-center md:justify-start mb-8 sm:mb-10">
               {[
                 { value: "3.87", label: "GPA / 4.00" },
                 { value: "55+", label: "SOP Authored" },
@@ -63,12 +63,12 @@ export default function Hero() {
               ].map((stat) => (
                 <div key={stat.label} className="text-center md:text-left">
                   <div
-                    className="text-2xl font-semibold text-[#1c1c1c]"
+                    className="text-xl sm:text-2xl font-semibold text-[#1c1c1c]"
                     style={{ letterSpacing: "-0.9px" }}
                   >
                     {stat.value}
                   </div>
-                  <div className="text-caption">{stat.label}</div>
+                  <div className="text-caption text-xs sm:text-sm">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -112,8 +112,8 @@ export default function Hero() {
               </button>
             </div>
 
-            {/* Social links */}
-            <div className="flex items-center gap-4 mt-8 justify-center md:justify-start">
+            {/* Social links — stack on very small, row on larger */}
+            <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 mt-6 sm:mt-8 justify-center md:justify-start">
               <a
                 href="mailto:myria.masayu@gmail.com"
                 className="text-caption hover:text-[#1c1c1c] transition-colors flex items-center gap-1.5"
@@ -122,9 +122,9 @@ export default function Hero() {
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                   <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.758 2.855L15 11.114v-5.73zm-.034 6.878L9.271 8.82 8 9.583 6.728 8.82l-5.694 3.44A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.739zM1 11.114l4.758-2.876L1 5.383v5.73z" />
                 </svg>
-                myria.masayu@gmail.com
+                <span className="text-xs sm:text-sm truncate max-w-[200px] sm:max-w-none">myria.masayu@gmail.com</span>
               </a>
-              <span className="text-[#eceae4]">|</span>
+              <span className="text-[#eceae4] hidden sm:inline">|</span>
               <a
                 href="https://www.instagram.com/myria.masayu"
                 target="_blank"
@@ -143,9 +143,9 @@ export default function Hero() {
           {/* Photo */}
           <div className="flex-shrink-0 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
             <div className="relative">
-              {/* Decorative rings */}
+              {/* Decorative rings — hidden on very small screens to prevent overflow */}
               <div
-                className="absolute -inset-4 rounded-full opacity-20"
+                className="absolute -inset-3 sm:-inset-4 rounded-full opacity-20 hidden sm:block"
                 style={{
                   background:
                     "radial-gradient(circle, var(--accent) 0%, transparent 70%)",
@@ -153,23 +153,23 @@ export default function Hero() {
                 aria-hidden="true"
               />
               <div
-                className="absolute -inset-2 rounded-full border border-[#eceae4]"
+                className="absolute -inset-1.5 sm:-inset-2 rounded-full border border-[#eceae4] hidden sm:block"
                 aria-hidden="true"
               />
 
-              <div className="relative w-56 h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 rounded-2xl overflow-hidden border-2 border-[#eceae4] shadow-lg">
+              <div className="relative w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 lg:w-72 lg:h-72 rounded-2xl overflow-hidden border-2 border-[#eceae4] shadow-lg">
                 <Image
                   src="/images/myria-utama.jpeg"
                   alt="Myria Masayu Setyaningtyas - Administrative & HR Specialist"
                   fill
                   className="object-cover object-center"
                   priority
-                  sizes="(max-width: 640px) 224px, (max-width: 768px) 256px, 288px"
+                  sizes="(max-width: 480px) 192px, (max-width: 640px) 224px, (max-width: 768px) 256px, 288px"
                 />
               </div>
 
               {/* Floating badge */}
-              <div className="absolute -bottom-3 -right-3 bg-[#1c1c1c] text-[#fcfbf8] rounded-xl px-3 py-2 text-xs font-medium shadow-md">
+              <div className="absolute -bottom-2 -right-2 sm:-bottom-3 sm:-right-3 bg-[#1c1c1c] text-[#fcfbf8] rounded-xl px-2.5 py-1.5 sm:px-3 sm:py-2 text-[10px] sm:text-xs font-medium shadow-md">
                 <span>Cumlaude</span>
                 <br />
                 <span className="text-[#DCA8A8]">GPA 3.87</span>
@@ -179,7 +179,7 @@ export default function Hero() {
         </div>
 
         {/* Scroll indicator */}
-        <div className="flex justify-center mt-16 animate-bounce opacity-40">
+        <div className="flex justify-center mt-10 sm:mt-16 animate-bounce opacity-40">
           <svg
             width="20"
             height="20"

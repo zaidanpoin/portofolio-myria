@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 
 const navLinks = [
@@ -17,9 +17,14 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
 
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
+
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
+
+      // Close mobile menu on scroll
+      if (menuOpen) closeMenu();
 
       // Active section detection
       const sections = navLinks.map((l) => l.href.replace("#", ""));
@@ -34,7 +39,19 @@ export default function Navbar() {
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [menuOpen, closeMenu]);
+
+  // Lock body scroll when menu is open
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
 
   const handleNavClick = (href: string) => {
     setMenuOpen(false);
@@ -45,7 +62,7 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
+        scrolled || menuOpen
           ? "bg-[#f7f4ed]/95 backdrop-blur-sm border-b border-[#eceae4] shadow-sm"
           : "bg-transparent"
       }`}
@@ -108,39 +125,43 @@ export default function Navbar() {
 
           {/* Mobile hamburger */}
           <button
-            className="md:hidden flex flex-col gap-1.5 p-2 rounded-md hover:bg-[rgba(28,28,28,0.04)] transition-colors"
+            className="md:hidden flex flex-col gap-[5px] p-2.5 rounded-md hover:bg-[rgba(28,28,28,0.04)] transition-colors"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             id="mobile-menu-toggle"
           >
             <span
-              className={`block w-5 h-0.5 bg-[#1c1c1c] transition-all duration-300 ${
-                menuOpen ? "rotate-45 translate-y-2" : ""
+              className={`block w-5 h-[2px] bg-[#1c1c1c] transition-all duration-300 origin-center ${
+                menuOpen ? "rotate-45 translate-y-[7px]" : ""
               }`}
             />
             <span
-              className={`block w-5 h-0.5 bg-[#1c1c1c] transition-all duration-300 ${
-                menuOpen ? "opacity-0" : ""
+              className={`block w-5 h-[2px] bg-[#1c1c1c] transition-all duration-300 ${
+                menuOpen ? "opacity-0 scale-x-0" : ""
               }`}
             />
             <span
-              className={`block w-5 h-0.5 bg-[#1c1c1c] transition-all duration-300 ${
-                menuOpen ? "-rotate-45 -translate-y-2" : ""
+              className={`block w-5 h-[2px] bg-[#1c1c1c] transition-all duration-300 origin-center ${
+                menuOpen ? "-rotate-45 -translate-y-[7px]" : ""
               }`}
             />
           </button>
         </nav>
 
         {/* Mobile Menu */}
-        {menuOpen && (
-          <div className="md:hidden py-4 border-t border-[#eceae4] animate-fade-in">
+        <div
+          className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out relative z-10 bg-[#f7f4ed] ${
+            menuOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
+          }`}
+        >
+          <div className="py-4 border-t border-[#eceae4]">
             <ul className="flex flex-col gap-1 list-none">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <button
                     onClick={() => handleNavClick(link.href)}
-                    className="w-full text-left px-3 py-2.5 rounded-md text-[#1c1c1c] text-sm hover:bg-[rgba(28,28,28,0.04)] transition-colors"
+                    className="w-full text-left px-3 py-3 rounded-md text-[#1c1c1c] text-sm hover:bg-[rgba(28,28,28,0.04)] transition-colors"
                   >
                     {link.label}
                   </button>
@@ -167,8 +188,17 @@ export default function Navbar() {
               </li>
             </ul>
           </div>
-        )}
+        </div>
       </div>
+
+      {/* Overlay when menu is open */}
+      {menuOpen && (
+        <div
+          className="fixed inset-0 top-16 bg-black/20 backdrop-blur-[2px] md:hidden z-[-1]"
+          onClick={closeMenu}
+          aria-hidden="true"
+        />
+      )}
     </header>
   );
 }

@@ -47,7 +47,7 @@ export default function About() {
     >
       <div className="section-container">
         {/* Header */}
-        <div className="text-center mb-12 reveal">
+        <div className="text-center mb-8 sm:mb-12 reveal">
           <span className="section-label">About Me</span>
           <h2 id="about-heading" className="heading-section mt-2">
             Siapa Saya?
@@ -95,7 +95,7 @@ export default function About() {
               <div className="border-t border-[#eceae4] my-6" />
 
               {/* Quick Facts */}
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
                   { label: "Education", value: "S.A.P. – UNAS" },
                   { label: "GPA", value: "3.87 / 4.00 ✨" },
@@ -106,7 +106,7 @@ export default function About() {
                     <p className="text-caption font-medium text-[#1c1c1c] opacity-50 uppercase tracking-wide text-xs">
                       {item.label}
                     </p>
-                    <p className="text-sm text-[#1c1c1c] mt-0.5 break-all">{item.value}</p>
+                    <p className="text-sm text-[#1c1c1c] mt-0.5 truncate">{item.value}</p>
                   </div>
                 ))}
               </div>
